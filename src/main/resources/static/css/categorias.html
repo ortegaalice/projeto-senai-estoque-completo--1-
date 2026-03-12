@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Categorias</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:40px;
+background:#f4f4f4;
+}
+
+input,button{
+padding:10px;
+margin:5px;
+}
+
+button{
+background:#003366;
+color:white;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Cadastro de Categorias</h1>
+
+<input id="nomeCategoria" placeholder="Nome da categoria">
+
+<button onclick="salvar()">Cadastrar</button>
+
+<script>
+
+function salvar(){
+
+let nome = document.getElementById("nomeCategoria").value
+
+fetch("/categorias",{
+
+method:"POST",
+headers:{'Content-Type':'application/json'},
+
+body:JSON.stringify({nome:nome})
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

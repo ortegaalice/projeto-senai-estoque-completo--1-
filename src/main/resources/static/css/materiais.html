@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Materiais</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:40px;
+}
+
+h1{
+color:#003366;
+}
+
+input,button{
+padding:10px;
+margin:5px;
+}
+
+table{
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#003366;
+color:white;
+}
+
+button{
+background:#003366;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Cadastro de Materiais</h1>
+
+<input id="nome" placeholder="Nome do material">
+<input id="quantidade" placeholder="Quantidade">
+
+<button onclick="salvarMaterial()">Cadastrar</button>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Nome</th>
+<th>Quantidade</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody id="tabelaMateriais"></tbody>
+
+</table>
+
+<script>
+
+function carregarMateriais(){
+
+fetch("/materiais")
+.then(res=>res.json())
+.then(dados=>{
+
+let tabela = document.getElementById("tabelaMateriais")
+tabela.innerHTML=""
+
+dados.forEach(m=>{
+
+tabela.innerHTML += `
+<tr>
+<td>${m.id}</td>
+<td>${m.nome}</td>
+<td>${m.quantidade}</td>
+<td>
+<button onclick="deletar(${m.id})">Excluir</button>
+</td>
+</tr>
+`
+
+})
+
+})
+
+}
+
+function salvarMaterial(){
+
+let nome = document.getElementById("nome").value
+let quantidade = document.getElementById("quantidade").value
+
+fetch("/materiais",{
+
+method:"POST",
+headers:{'Content-Type':'application/json'},
+
+body:JSON.stringify({
+nome:nome,
+quantidade:quantidade
+})
+
+}).then(()=>{
+carregarMateriais()
+})
+
+}
+
+function deletar(id){
+
+fetch("/materiais/"+id,{
+method:"DELETE"
+}).then(()=>{
+carregarMateriais()
+})
+
+}
+
+carregarMateriais()
+
+</script>
+
+</body>
+</html>

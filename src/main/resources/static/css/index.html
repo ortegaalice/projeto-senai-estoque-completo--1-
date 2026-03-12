@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Sistema de Estoque SENAI</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f4f6f9;
+margin:0;
+}
+
+header{
+background:#003366;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+padding:40px;
+text-align:center;
+}
+
+.menu{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:30px;
+width:220px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card a{
+text-decoration:none;
+font-weight:bold;
+font-size:18px;
+color:#003366;
+}
+
+footer{
+margin-top:60px;
+text-align:center;
+color:#666;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Sistema de Gerenciamento de Estoque</h1>
+<p>SENAI</p>
+
+</header>
+
+
+<div class="container">
+
+<h2>Menu Principal</h2>
+
+<div class="menu">
+
+<div class="card">
+<a href="/materiais.html">Materiais</a>
+</div>
+
+<div class="card">
+<a href="/categorias.html"> Categorias</a>
+</div>
+
+<div class="card">
+<a href="/ativos.html"> Ativos Patrimoniais</a>
+</div>
+
+<div class="card">
+<a href="/movimentacoes.html">🔄 Movimentação de Estoque</a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>Sistema desenvolvido para controle de estoque - Projeto SENAI</p>
+
+</footer>
+
+</body>
+
+</html>
